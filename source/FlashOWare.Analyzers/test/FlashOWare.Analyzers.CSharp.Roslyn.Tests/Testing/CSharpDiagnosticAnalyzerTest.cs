@@ -1,10 +1,14 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests.Testing;
 
+/// <summary>
+/// A <i>fluent API</i> over <see cref="CSharpAnalyzerTest{TAnalyzer, TVerifier}"/> for testing <see cref="DiagnosticAnalyzer"/>.
+/// </summary>
+/// <typeparam name="TDiagnosticAnalyzer">The implementation of <see cref="DiagnosticAnalyzer"/> under test.</typeparam>
 internal sealed class CSharpDiagnosticAnalyzerTest<TDiagnosticAnalyzer> : CSharpAnalyzerTest<TDiagnosticAnalyzer, DefaultVerifier>
 	where TDiagnosticAnalyzer : DiagnosticAnalyzer, new()
 {

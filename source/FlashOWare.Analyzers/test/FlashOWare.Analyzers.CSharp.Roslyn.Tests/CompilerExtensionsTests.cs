@@ -1,8 +1,11 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests;
 
+/// <summary>
+/// Tests for shipped <b>Compiler Extensions</b> per versioned <b>Roslyn Component</b>.
+/// </summary>
 [TestClass]
 public sealed class CompilerExtensionsTests
 {

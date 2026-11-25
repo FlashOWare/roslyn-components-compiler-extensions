@@ -1,5 +1,6 @@
 using System.CodeDom.Compiler;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using Microsoft.CodeAnalysis.CSharp;
@@ -7,10 +8,16 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests.Generators;
 
+/// <summary>
+/// A <i>Source Generator</i> that emits a <b>C# Interceptor Method</b>, used for testing.
+/// </summary>
+/// <remarks>
+/// <b>C# Interceptors</b> were released as stable Compiler feature in <i>.NET SDK 9.0.200</i> and <i>Roslyn 4.13</i>.
+/// </remarks>
 [Generator(LanguageNames.CSharp)]
-[System.Diagnostics.CodeAnalysis.SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1036:Specify analyzer banned API enforcement setting", Justification = "Testing")]
-[System.Diagnostics.CodeAnalysis.SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1041:Compiler extensions should be implemented in assemblies targeting netstandard2.0", Justification = "Testing")]
-[System.Diagnostics.CodeAnalysis.SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1038:Compiler extensions should be implemented in assemblies with compiler-provided references", Justification = "Testing")]
+[SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1036:Specify analyzer banned API enforcement setting", Justification = "Testing")]
+[SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1041:Compiler extensions should be implemented in assemblies targeting netstandard2.0", Justification = "Testing")]
+[SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1038:Compiler extensions should be implemented in assemblies with compiler-provided references", Justification = "Testing")]
 internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 {
 	private static readonly string s_generatedCodeAttribute = $"""[global::System.CodeDom.Compiler.GeneratedCodeAttribute("{typeof(InterceptorMethodGenerator).Assembly.GetName().Name}", "{typeof(InterceptorMethodGenerator).Assembly.GetName().Version}")]""";

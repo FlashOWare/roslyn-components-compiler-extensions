@@ -3,6 +3,9 @@ using FlashOWare.Analyzers.CSharp.Roslyn.Tests.Generators;
 
 namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests;
 
+/// <summary>
+/// Tests for <see cref="InterceptorMethodDiagnosticAnalyzer"/>.
+/// </summary>
 [TestClass]
 public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticAnalyzerFixture<InterceptorMethodDiagnosticAnalyzer>
 {

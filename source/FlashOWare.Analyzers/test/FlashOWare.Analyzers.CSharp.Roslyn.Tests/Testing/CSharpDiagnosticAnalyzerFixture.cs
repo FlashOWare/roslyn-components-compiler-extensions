@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 
@@ -6,6 +6,10 @@ using static Microsoft.CodeAnalysis.Testing.DiagnosticResult;
 
 namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests.Testing;
 
+/// <summary>
+/// A <see langword="base"/> <see langword="class"/> for <b>MSTest</b> <see cref="TestClassAttribute"/>, testing implementations of <see cref="DiagnosticAnalyzer"/>.
+/// </summary>
+/// <typeparam name="TDiagnosticAnalyzer">The implementation of <see cref="DiagnosticAnalyzer"/> under test.</typeparam>
 public abstract class CSharpDiagnosticAnalyzerFixture<TDiagnosticAnalyzer>
 	where TDiagnosticAnalyzer : DiagnosticAnalyzer, new()
 {

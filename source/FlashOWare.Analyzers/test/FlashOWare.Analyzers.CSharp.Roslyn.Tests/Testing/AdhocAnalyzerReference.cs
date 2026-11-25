@@ -1,8 +1,11 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests.Testing;
 
+/// <summary>
+/// References either an in-memory <see cref="DiagnosticAnalyzer"/> or an in-memory <see cref="ISourceGenerator"/>/<see cref="IIncrementalGenerator"/>.
+/// </summary>
 internal sealed class AdhocAnalyzerReference : AnalyzerReference
 {
 	private readonly string _display;
