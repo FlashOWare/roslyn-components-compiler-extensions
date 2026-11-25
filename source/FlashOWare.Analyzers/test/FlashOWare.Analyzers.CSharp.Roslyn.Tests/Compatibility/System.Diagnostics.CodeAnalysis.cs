@@ -1,4 +1,4 @@
-﻿namespace System.Diagnostics.CodeAnalysis;
+namespace System.Diagnostics.CodeAnalysis;
 
 #if !NET7_0_OR_GREATER
 [AttributeUsage(AttributeTargets.Parameter | AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false, Inherited = false)]
