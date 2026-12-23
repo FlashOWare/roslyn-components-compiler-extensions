@@ -40,17 +40,22 @@ public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
 	{
 		var node = (InvocationExpressionSyntax)context.Node;
 
-		IMethodSymbol? symbol = context.SemanticModel.GetInterceptorMethod(node, context.CancellationToken);
+		IMethodSymbol? interceptor = context.SemanticModel.GetInterceptorMethod(node, context.CancellationToken);
 
-		if (symbol is null)
+		if (interceptor is null)
 		{
 			return;
 		}
 
 		SymbolInfo info = context.SemanticModel.GetSymbolInfo(node, context.CancellationToken);
 
+		if (info.Symbol is not IMethodSymbol interceptable)
+		{
+			return;
+		}
+
 		Location location = node.Expression.GetLocation();
-		var diagnostic = Diagnostic.Create(s_rule, location, [info.Symbol?.Name, symbol.Name]);
+		var diagnostic = Diagnostic.Create(s_rule, location, [interceptable.Name, interceptor.Name]);
 		context.ReportDiagnostic(diagnostic);
 	}
 }
