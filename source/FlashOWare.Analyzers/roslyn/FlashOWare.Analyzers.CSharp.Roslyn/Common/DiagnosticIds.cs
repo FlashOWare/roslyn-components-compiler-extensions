@@ -10,6 +10,6 @@ internal static class DiagnosticIds
 {
 	internal static class Analyzers
 	{
-		internal const string FLASHOWARE0001 = nameof(FLASHOWARE0001);
+		internal const string FLASHOWARE0001 = nameof(FLASHOWARE0001); //Intercepted method invocation
 	}
 }
