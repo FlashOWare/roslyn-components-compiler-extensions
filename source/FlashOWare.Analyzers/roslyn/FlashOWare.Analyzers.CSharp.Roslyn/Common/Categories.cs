@@ -11,7 +11,7 @@ namespace FlashOWare.Analyzers.CSharp.Roslyn.Common;
 internal static class Categories
 {
 	/// <summary>
-	/// A <see cref="Diagnostic"/> in the <see cref="Roslyn"/>-<see cref="Diagnostic.Category"/> is a <see cref="DiagnosticSeverity.Info"/>-Rule suggesting that the compiler applies a feature impacting the semantics of the syntax.
+	/// A <see cref="Diagnostic"/> in the <see cref="Roslyn"/>-<see cref="Diagnostic.Category"/> is an <see cref="DiagnosticSeverity.Info"/>-Rule suggesting that the compiler applies a feature impacting the semantics of the syntax.
 	/// </summary>
 	internal const string Roslyn = nameof(Roslyn);
 }
