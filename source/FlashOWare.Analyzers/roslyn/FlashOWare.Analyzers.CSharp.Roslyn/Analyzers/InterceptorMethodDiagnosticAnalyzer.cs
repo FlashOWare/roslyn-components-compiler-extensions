@@ -8,7 +8,8 @@ namespace FlashOWare.Analyzers.CSharp.Roslyn;
 /// <remarks>
 /// <b>Interceptors</b> is a <see cref="LanguageNames.CSharp"/>-Compiler-only feature that removed its preview status with <i>.NET SDK 9.0.200</i> and <i>Roslyn 4.13</i>.
 /// </remarks>
-/// <seealso href="https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history#interceptors">Features of C# language version 12.0</seealso>
+/// <seealso href="https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history#interceptors">Features of C# language version 12.0</seealso>
+/// <seealso href="https://github.com/dotnet/csharplang/issues/7009">Interceptors feature proposal</seealso>
 /// <seealso href="https://github.com/dotnet/roslyn/blob/main/docs/features/interceptors.md">Interceptors feature specification</seealso>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
