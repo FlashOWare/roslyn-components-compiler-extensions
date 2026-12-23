@@ -53,7 +53,7 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 						return null;
 					}
 
-					if (method.Parameters.Length != 1 || method.Parameters[0].Type.SpecialType != SpecialType.System_String)
+					if (method.Parameters.Length != 1 || method.Parameters[0].Type is not ({ SpecialType: SpecialType.System_String } and { NullableAnnotation: NullableAnnotation.Annotated }))
 					{
 						return null;
 					}
@@ -119,7 +119,7 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 				string receiver = model.IsStatic ? "" : $"this {model.TypeName} receiver, ";
 
 				source.WriteLine($"{model.Location.GetInterceptsLocationAttributeSyntax()} // {model.Location.GetDisplayLocation()}");
-				source.WriteLine($"{SyntaxFacts.GetText(model.Accessibility)} static {model.ReturnType} {methodName}({receiver}string {model.ParameterName})");
+				source.WriteLine($"{SyntaxFacts.GetText(model.Accessibility)} static {model.ReturnType} {methodName}({receiver}string? {model.ParameterName})");
 				source.WriteLine('{');
 				source.Indent++;
 				if (model.IsStatic)
