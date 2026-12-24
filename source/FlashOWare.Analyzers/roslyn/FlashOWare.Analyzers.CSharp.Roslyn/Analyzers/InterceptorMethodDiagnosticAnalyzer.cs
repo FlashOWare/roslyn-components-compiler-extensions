@@ -55,7 +55,10 @@ public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
 		}
 
 		Location location = node.Expression.GetLocation();
-		var diagnostic = Diagnostic.Create(s_rule, location, [interceptable.Name, interceptor.Name]);
+		string interceptableMethod = interceptable.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat);
+		string interceptorMethod = interceptor.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat);
+
+		var diagnostic = Diagnostic.Create(s_rule, location, [interceptableMethod, interceptorMethod]);
 		context.ReportDiagnostic(diagnostic);
 	}
 }

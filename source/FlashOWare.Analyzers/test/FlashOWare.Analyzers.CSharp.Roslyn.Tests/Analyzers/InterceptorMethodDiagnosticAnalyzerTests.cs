@@ -62,9 +62,9 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 					}
 				}
 				""")
-			.AddExpectedDiagnostics(CreateDiagnostic(0, "WriteLine", "Interceptor0"))
-			.AddExpectedDiagnostics(CreateDiagnostic(1, "WriteLine", "Interceptor1"))
-			.AddExpectedDiagnostics(CreateDiagnostic(2, "WriteLine", "Interceptor2"))
+			.AddExpectedDiagnostics(CreateDiagnostic(0, "Console.WriteLine(string?)", "Interceptors.Interceptor0(string?)"))
+			.AddExpectedDiagnostics(CreateDiagnostic(1, "TextWriter.WriteLine(string?)", "Interceptors.Interceptor1(TextWriter, string?)"))
+			.AddExpectedDiagnostics(CreateDiagnostic(2, "TextWriter.WriteLine(string?)", "Interceptors.Interceptor2(TextWriter, string?)"))
 			.AddFeature("InterceptorsNamespaces", "FlashOWare.Generated")
 			.AddAnalyzerReference(new InterceptorMethodGenerator())
 			.RunAsync(TestContext.CancellationToken);
