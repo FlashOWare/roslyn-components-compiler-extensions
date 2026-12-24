@@ -23,17 +23,17 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 						Console.WriteLine();
 						Console.Out.WriteLine();
 						Console.Error.WriteLine();
-						Console.In.WriteLine();
+						Console.In.WriteLine<object>();
 
 						Console.WriteLine("Hello, World!");
 						Console.Out.WriteLine("Hello, World!");
 						Console.Error.WriteLine("Hello, World!");
-						Console.In.WriteLine("Hello, World!");
+						Console.In.WriteLine<object>("Hello, World!");
 
 						Console.WriteLine("{0}, {1}!", ["Hello", "World"]);
 						Console.Out.WriteLine("{0}, {1}!", ["Hello", "World"]);
 						Console.Error.WriteLine("{0}, {1}!", ["Hello", "World"]);
-						Console.In.WriteLine("{0}, {1}!", ["Hello", "World"]);
+						Console.In.WriteLine<object>("{0}, {1}!", ["Hello", "World"]);
 					}
 				}
 				""")
@@ -54,24 +54,24 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 						Console.WriteLine();
 						Console.Out.WriteLine();
 						Console.Error.WriteLine();
-						Console.In.WriteLine();
+						Console.In.WriteLine<object>();
 
 						{|#0:Console.WriteLine|#0}("Hello, World!");
 						{|#1:Console.Out.WriteLine|#1}("Hello, World!");
 						{|#2:Console.Error.WriteLine|#2}("Hello, World!");
-						{|#3:Console.In.WriteLine|#3}("Hello, World!");
+						{|#3:Console.In.WriteLine<object>|#3}("Hello, World!");
 
 						Console.WriteLine("{0}, {1}!", ["Hello", "World"]);
 						Console.Out.WriteLine("{0}, {1}!", ["Hello", "World"]);
 						Console.Error.WriteLine("{0}, {1}!", ["Hello", "World"]);
-						Console.In.WriteLine("{0}, {1}!", ["Hello", "World"]);
+						Console.In.WriteLine<object>("{0}, {1}!", ["Hello", "World"]);
 					}
 				}
 				""")
 			.AddExpectedDiagnostics(CreateDiagnostic(0, "Console.WriteLine(string?)", "Interceptors.Interceptor0(string?)"))
 			.AddExpectedDiagnostics(CreateDiagnostic(1, "TextWriter.WriteLine(string?)", "Interceptors.Interceptor1(TextWriter, string?)"))
 			.AddExpectedDiagnostics(CreateDiagnostic(2, "TextWriter.WriteLine(string?)", "Interceptors.Interceptor2(TextWriter, string?)"))
-			.AddExpectedDiagnostics(CreateDiagnostic(3, "Extensions.WriteLine(TextReader, string?)", "Interceptors.Interceptor3(TextReader, string?)"))
+			.AddExpectedDiagnostics(CreateDiagnostic(3, "Extensions.WriteLine<object>(TextReader, string?)", "Interceptors.Interceptor3(TextReader, string?)"))
 			.AddFeature("InterceptorsNamespaces", "FlashOWare.Generated")
 			.AddAnalyzerReference(new InterceptorMethodGenerator())
 			.RunAsync(TestContext.CancellationToken);
@@ -91,15 +91,15 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 
 				internal static class Extensions
 				{
-					internal static void WriteLine(this TextReader @in)
+					internal static void WriteLine<T>(this TextReader @in)
 					{
 					}
 
-					internal static void WriteLine(this TextReader @in, string? value)
+					internal static void WriteLine<T>(this TextReader @in, string? value)
 					{
 					}
 
-					internal static void WriteLine(this TextReader @in, string value, params ReadOnlySpan<object?> args)
+					internal static void WriteLine<T>(this TextReader @in, string value, params ReadOnlySpan<object?> args)
 					{
 					}
 				}

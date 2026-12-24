@@ -38,7 +38,7 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 						{
 							Expression: MemberAccessExpressionSyntax
 							{
-								Name: IdentifierNameSyntax { Identifier.ValueText: "WriteLine" },
+								Name.Identifier.ValueText: "WriteLine",
 							},
 							ArgumentList.Arguments.Count: > 0 and < 2,
 						},
@@ -86,7 +86,7 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 						method.IsStatic,
 						method.ReturnsVoid,
 						method.ReturnType.ToDisplayString(s_format),
-						method.Name,
+						method.ToDisplayString(s_format),
 						method.Parameters[0].Name
 					);
 				})

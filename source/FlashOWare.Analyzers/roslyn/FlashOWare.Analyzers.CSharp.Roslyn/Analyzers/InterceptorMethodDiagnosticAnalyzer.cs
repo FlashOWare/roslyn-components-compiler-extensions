@@ -54,9 +54,9 @@ public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
 			return;
 		}
 
-		if (interceptable.ReducedFrom is not null)
+		if (interceptable.GetConstructedReducedFrom() is { } reducedFrom)
 		{
-			interceptable = interceptable.ReducedFrom;
+			interceptable = reducedFrom;
 		}
 
 		Location location = node.Expression.GetLocation();
