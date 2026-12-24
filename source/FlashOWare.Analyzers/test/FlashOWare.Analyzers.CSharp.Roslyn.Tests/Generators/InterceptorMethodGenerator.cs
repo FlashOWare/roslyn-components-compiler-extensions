@@ -20,7 +20,10 @@ namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests.Generators;
 [SuppressMessage("MicrosoftCodeAnalysisCorrectness", "RS1038:Compiler extensions should be implemented in assemblies with compiler-provided references", Justification = "Testing")]
 internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 {
-	private static readonly string s_generatedCodeAttribute = $"""[global::System.CodeDom.Compiler.GeneratedCodeAttribute("{typeof(InterceptorMethodGenerator).Assembly.GetName().Name}", "{typeof(InterceptorMethodGenerator).Assembly.GetName().Version}")]""";
+	private static readonly string s_generatedCodeAttribute = $"""
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("{typeof(InterceptorMethodGenerator).Assembly.GetName().Name}", "{typeof(InterceptorMethodGenerator).Assembly.GetName().Version}")]
+		""";
+
 	private static readonly SymbolDisplayFormat? s_format = SymbolDisplayFormat.FullyQualifiedFormat;
 
 	public void Initialize(IncrementalGeneratorInitializationContext context)
@@ -37,7 +40,7 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 							{
 								Name: IdentifierNameSyntax { Identifier.ValueText: "WriteLine" },
 							},
-							ArgumentList.Arguments.Count: > 0,
+							ArgumentList.Arguments.Count: > 0 and < 2,
 						},
 					};
 				},
@@ -53,9 +56,20 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 						return null;
 					}
 
-					if (method.Parameters.Length != 1 || method.Parameters[0].Type is not ({ SpecialType: SpecialType.System_String } and { NullableAnnotation: NullableAnnotation.Annotated }))
+					if (method.Parameters.Length == 1)
 					{
-						return null;
+						if (method.Parameters[0].Type is not
+							{
+								SpecialType: SpecialType.System_String,
+								NullableAnnotation: NullableAnnotation.Annotated,
+							})
+						{
+							return null;
+						}
+					}
+					else
+					{
+						throw new UnreachableException();
 					}
 
 					InterceptableLocation? location = context.SemanticModel.GetInterceptableLocation(expression, cancellationToken);
@@ -145,4 +159,12 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 	}
 }
 
-file sealed record class MethodModel(InterceptableLocation Location, string TypeName, Accessibility Accessibility, bool IsStatic, bool ReturnsVoid, string ReturnType, string Name, string ParameterName);
+file sealed record class MethodModel(
+	InterceptableLocation Location,
+	string TypeName,
+	Accessibility Accessibility,
+	bool IsStatic,
+	bool ReturnsVoid,
+	string ReturnType,
+	string Name,
+	string ParameterName);

@@ -20,9 +20,17 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 				{
 					public static void Method()
 					{
+						Console.WriteLine();
+						Console.Out.WriteLine();
+						Console.Error.WriteLine();
+
 						Console.WriteLine("Hello, World!");
 						Console.Out.WriteLine("Hello, World!");
 						Console.Error.WriteLine("Hello, World!");
+
+						Console.WriteLine("{0}, {1}!", ["Hello", "World"]);
+						Console.Out.WriteLine("{0}, {1}!", ["Hello", "World"]);
+						Console.Error.WriteLine("{0}, {1}!", ["Hello", "World"]);
 					}
 				}
 				""")
@@ -40,9 +48,17 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 				{
 					public static void Method()
 					{
+						Console.WriteLine();
+						Console.Out.WriteLine();
+						Console.Error.WriteLine();
+
 						{|#0:Console.WriteLine|#0}("Hello, World!");
 						{|#1:Console.Out.WriteLine|#1}("Hello, World!");
 						{|#2:Console.Error.WriteLine|#2}("Hello, World!");
+
+						Console.WriteLine("{0}, {1}!", ["Hello", "World"]);
+						Console.Out.WriteLine("{0}, {1}!", ["Hello", "World"]);
+						Console.Error.WriteLine("{0}, {1}!", ["Hello", "World"]);
 					}
 				}
 				""")
