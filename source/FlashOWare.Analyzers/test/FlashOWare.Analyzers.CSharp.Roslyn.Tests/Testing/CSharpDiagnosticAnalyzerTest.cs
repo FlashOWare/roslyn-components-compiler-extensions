@@ -9,7 +9,7 @@ namespace FlashOWare.Analyzers.CSharp.Roslyn.Tests.Testing;
 /// A <i>fluent API</i> over <see cref="CSharpAnalyzerTest{TAnalyzer, TVerifier}"/> for testing <see cref="DiagnosticAnalyzer"/>.
 /// </summary>
 /// <typeparam name="TDiagnosticAnalyzer">The implementation of <see cref="DiagnosticAnalyzer"/> under test.</typeparam>
-internal sealed class CSharpDiagnosticAnalyzerTest<TDiagnosticAnalyzer> : CSharpAnalyzerTest<TDiagnosticAnalyzer, DefaultVerifier>
+public sealed class CSharpDiagnosticAnalyzerTest<TDiagnosticAnalyzer> : CSharpAnalyzerTest<TDiagnosticAnalyzer, DefaultVerifier>
 	where TDiagnosticAnalyzer : DiagnosticAnalyzer, new()
 {
 	private List<KeyValuePair<string, string>>? _features;

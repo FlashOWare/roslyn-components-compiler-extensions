@@ -77,7 +77,7 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 			.RunAsync(TestContext.CancellationToken);
 	}
 
-	internal override CSharpDiagnosticAnalyzerTest<InterceptorMethodDiagnosticAnalyzer> CreateTest()
+	protected override CSharpDiagnosticAnalyzerTest<InterceptorMethodDiagnosticAnalyzer> CreateTest()
 	{
 		return base.CreateTest()
 			.WithReferenceAssemblies(ReferenceAssemblies.Net.Net90)

@@ -25,7 +25,7 @@ public abstract class CSharpDiagnosticAnalyzerFixture<TDiagnosticAnalyzer>
 
 	public TestContext TestContext { get; set; }
 
-	internal virtual CSharpDiagnosticAnalyzerTest<TDiagnosticAnalyzer> CreateTest()
+	protected virtual CSharpDiagnosticAnalyzerTest<TDiagnosticAnalyzer> CreateTest()
 	{
 		return new CSharpDiagnosticAnalyzerTest<TDiagnosticAnalyzer>()
 		{
@@ -37,17 +37,17 @@ public abstract class CSharpDiagnosticAnalyzerFixture<TDiagnosticAnalyzer>
 		};
 	}
 
-	internal static DiagnosticResult CreateError(string identifier)
+	protected static DiagnosticResult CreateError(string identifier)
 	{
 		return CompilerError(identifier);
 	}
 
-	internal static DiagnosticResult CreateWarning(string identifier)
+	protected static DiagnosticResult CreateWarning(string identifier)
 	{
 		return CompilerWarning(identifier);
 	}
 
-	internal static DiagnosticResult CreateDiagnostic(string id, DiagnosticSeverity severity, string message, int markupKey)
+	protected static DiagnosticResult CreateDiagnostic(string id, DiagnosticSeverity severity, string message, int markupKey)
 	{
 		return CSharpAnalyzerVerifier<TDiagnosticAnalyzer, DefaultVerifier>.Diagnostic(id)
 			.WithSeverity(severity)
