@@ -54,6 +54,11 @@ public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
 			return;
 		}
 
+		if (interceptable.ReducedFrom is not null)
+		{
+			interceptable = interceptable.ReducedFrom;
+		}
+
 		Location location = node.Expression.GetLocation();
 		string interceptableMethod = interceptable.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat);
 		string interceptorMethod = interceptor.ToDisplayString(SymbolDisplayFormat.CSharpShortErrorMessageFormat);

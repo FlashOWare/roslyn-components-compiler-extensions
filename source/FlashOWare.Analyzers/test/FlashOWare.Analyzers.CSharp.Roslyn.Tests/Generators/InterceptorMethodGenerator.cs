@@ -81,7 +81,7 @@ internal sealed class InterceptorMethodGenerator : IIncrementalGenerator
 
 					return new MethodModel(
 						location,
-						method.ContainingType.ToDisplayString(s_format),
+						(method.ReceiverType ?? method.ContainingType).ToDisplayString(s_format),
 						method.DeclaredAccessibility,
 						method.IsStatic,
 						method.ReturnsVoid,
