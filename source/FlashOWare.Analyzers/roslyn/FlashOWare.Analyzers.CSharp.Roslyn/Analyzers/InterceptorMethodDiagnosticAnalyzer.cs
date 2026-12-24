@@ -17,7 +17,7 @@ public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
 	private static readonly DiagnosticDescriptor s_rule = new(
 		DiagnosticIds.Analyzers.FLASHOWARE0001,
 		"Intercepted method invocation",
-		"Method invocation '{0}' is intercepted by method '{1}'",
+		"Invoked method '{0}' is intercepted by method '{1}'",
 		Categories.Roslyn,
 		DiagnosticSeverity.Info,
 		true,

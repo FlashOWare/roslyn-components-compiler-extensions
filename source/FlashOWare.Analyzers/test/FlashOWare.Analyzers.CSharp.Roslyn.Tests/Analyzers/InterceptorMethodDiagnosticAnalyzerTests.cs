@@ -78,7 +78,7 @@ public sealed class InterceptorMethodDiagnosticAnalyzerTests : CSharpDiagnosticA
 
 	private static DiagnosticResult CreateDiagnostic(int markupKey, params object[] arguments)
 	{
-		string message = String.Format(CultureInfo.InvariantCulture, "Method invocation '{0}' is intercepted by method '{1}'", arguments);
+		string message = String.Format(CultureInfo.InvariantCulture, "Invoked method '{0}' is intercepted by method '{1}'", arguments);
 		return CreateDiagnostic("FLASHOWARE0001", DiagnosticSeverity.Info, message, markupKey);
 	}
 }
