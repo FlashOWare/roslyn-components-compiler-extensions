@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Pin transitive dependencies with known vulnerabilities">
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="System.Net.Http" Version="4.3.4" />
     <PackageVersion Include="System.Private.Uri" Version="4.3.2" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
