@@ -6,8 +6,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- CA1707: Identifiers should not contain underscores (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1707) -->
-    <NoWarn Condition="$(MSBuildProjectName.Contains('_'))">$(NoWarn);CA1707</NoWarn>
+    <NoWarn Condition="$(MSBuildProjectName.Contains('_'))">$(NoWarn);CA1707</NoWarn> <!-- CA1707: Identifiers should not contain underscores (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1707) -->
   </PropertyGroup>
 
   <ItemGroup>
