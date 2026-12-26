@@ -22,7 +22,7 @@ public sealed class InterceptorMethodDiagnosticAnalyzer : DiagnosticAnalyzer
 		DiagnosticSeverity.Info,
 		true,
 		"An interceptor is a method that substitutes a call to an interceptable method with a call to itself at compile time, typically created via a source generator.",
-		"https://github.com/FlashOWare/roslyn-components-compiler-extensions",
+		"https://github.com/FlashOWare/roslyn-components-compiler-extensions-documentation/blob/main/FlashOWare.Analyzers/Analyzers/Roslyn/FLASHOWARE0001.md",
 		Array.Empty<string>()
 	);
 

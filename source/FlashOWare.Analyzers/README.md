@@ -6,4 +6,4 @@ Common compiler extensions for C# and Visual Basic projects, including Diagnosti
 ## Diagnostic Analyzers
 
 - Category: `Roslyn`
-  - [FLASHOWARE0001](https://github.com/FlashOWare/roslyn-components-compiler-extensions-documentation/pull/1 "Documentation of FLASHOWARE0001"): Intercepted method invocation (default Severity: `Info`)
+  - [FLASHOWARE0001](https://github.com/FlashOWare/roslyn-components-compiler-extensions-documentation/blob/main/FlashOWare.Analyzers/Analyzers/Roslyn/FLASHOWARE0001.md "Documentation of FLASHOWARE0001"): Intercepted method invocation (default Severity: `Info`)
