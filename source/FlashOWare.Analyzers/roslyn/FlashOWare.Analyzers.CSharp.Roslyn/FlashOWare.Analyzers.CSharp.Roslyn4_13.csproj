@@ -12,8 +12,4 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="4.13.0" />
   </ItemGroup>
 
-  <PropertyGroup>
-    <NoWarn>$(NoWarn);RS2002</NoWarn> <!-- RS2002: Do not add removed analyzer diagnostic IDs to unshipped analyzer release (https://github.com/dotnet/roslyn-analyzers/blob/main/src/Microsoft.CodeAnalysis.Analyzers/ReleaseTrackingAnalyzers.Help.md) -->
-  </PropertyGroup>
-
 </Project>
