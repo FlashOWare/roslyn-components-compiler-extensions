@@ -9,4 +9,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
   </ItemGroup>
 
+  <ItemGroup Label="Pin transitive dependencies with known vulnerabilities">
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+
 </Project>
