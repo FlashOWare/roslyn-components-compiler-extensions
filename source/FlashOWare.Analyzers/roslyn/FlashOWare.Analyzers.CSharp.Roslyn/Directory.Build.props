@@ -5,4 +5,9 @@
 
   <Import Project="$(MSBuildThisFileDirectory)../../../shared/Roslyn.Component.props" />
 
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" Visible="false" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" Visible="false" />
+  </ItemGroup>
+
 </Project>

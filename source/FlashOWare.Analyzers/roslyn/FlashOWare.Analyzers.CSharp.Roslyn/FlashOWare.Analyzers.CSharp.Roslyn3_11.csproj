@@ -12,6 +12,10 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="3.11.0" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);RS2002</NoWarn> <!-- https://github.com/dotnet/roslyn-analyzers/blob/main/src/Microsoft.CodeAnalysis.Analyzers/ReleaseTrackingAnalyzers.Help.md -->
+  </PropertyGroup>
+
   <ItemGroup>
     <Compile Remove="Analyzers/InterceptorMethodDiagnosticAnalyzer.cs" />
   </ItemGroup>
