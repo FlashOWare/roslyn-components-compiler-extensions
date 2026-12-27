@@ -9,4 +9,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
   </ItemGroup>
 
+  <ItemGroup Label="Pin transitive dependencies with known vulnerabilities">
+    <PackageReference Include="System.Text.Json" Condition="'$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net472'" />
+  </ItemGroup>
+
 </Project>
